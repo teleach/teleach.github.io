@@ -29,7 +29,7 @@ Minting turns one unit of the asset into one PT plus one YT, and redeeming rever
 
 A clean example of this is staked ether. stETH earns a variable yield driven by two unpredictable factors: consensus-layer rewards (which shift with the active validator set) and priority fees plus MEV (which fluctuate with network activity). By splitting stETH into Principal Tokens (PT) and Yield Tokens (YT), a buyer can acquire PT to lock in a fixed return until maturity while passing the variable yield exposure to the YT holder, a structure analogous to a fixed-for-floating interest rate swap in traditional finance.
 
-Think of it like splitting an apple tree for one year. You sell the tree itself (PT) at a discount—say, $95 today for a tree guaranteed to be worth $100 next year, giving the buyer a predictable, fixed return. Meanwhile, you sell the rights to this year’s harvest (YT) for $5 to someone willing to bet on the weather: if it’s a bumper crop, they profit; if it’s a drought, their claim expires worthless.
+Think of it like splitting an apple tree for one year. You sell the tree itself (PT) at a discount—say, \\$95 today for a tree guaranteed to be worth \\$100 next year, giving the buyer a predictable, fixed return. Meanwhile, you sell the rights to this year’s harvest (YT) for \\$5 to someone willing to bet on the weather: if it’s a bumper crop, they profit; if it’s a drought, their claim expires worthless.
 
 Several traditional instruments map onto this:
 
@@ -56,11 +56,11 @@ Here I look at two Pendle markets that illustrate different aspects of the platf
 
 All data come from a Pendle API snapshot taken on 29 November 2026, covering the Ethereum markets wstETH `0xc374…a3b2` and USDe `0x4eaa…b869`. Every number in this post is computed from that snapshot; the code and data are in the [project repository](https://github.com/teleach/pendle-pt-yt-analysis).
 
-Three cleaning decisions apply throughout. The API quotes every price in dollars, so PT and YT are first divided by the price of the asset PT redeems into: stETH for the wstETH market, USDe for USDe. That removes ether's price from the wstETH charts, making them easier to interpret. Second, on its launch day the USDe pool held $0.10, so the API's fee-based APY fields divide by almost nothing and report 2,673,086,703%; any day with pool liquidity below $1,000 is dropped, which removes 1 USDe observation and 0 wstETH observations. Third, implied APY annualises the PT discount over the time left, so in the final days a one-tick move becomes an enormous annual rate. APY series stop 3 days before expiry.
+Three cleaning decisions apply throughout. The API quotes every price in dollars, so PT and YT are first divided by the price of the asset PT redeems into: stETH for the wstETH market, USDe for USDe. That removes ether's price from the wstETH charts, making them easier to interpret. Second, on its launch day the USDe pool held \\$0.10, so the API's fee-based APY fields divide by almost nothing and report 2,673,086,703%; any day with pool liquidity below \\$1,000 is dropped, which removes 1 USDe observation and 0 wstETH observations. Third, implied APY annualises the PT discount over the time left, so in the final days a one-tick move becomes an enormous annual rate. APY series stop 3 days before expiry.
 
 | date       | tvl   | baseApy        |
 |:-----------|:------|:---------------|
-| 2025-08-12 | $0.10 | 2,673,086,703% |
+| 2025-08-12 | \\$0.10 | 2,673,086,703% |
 
 *Observations removed by the liquidity floor.*
 
@@ -80,7 +80,7 @@ These phenomena are shown in the two charts below.
 ![Pool liquidity (TVL in the AMM).](/images/posts/pendle-pt-yt/pool-liquidity.svg)
 *Pool liquidity (TVL in the AMM).*
 
-Pool liquidity on wstETH rose from $3.5m to a peak of $72.6m on 8 August 2025. USDe rose from $5.0m to $29.7m on 26 September 2025, in a market that lived a tenth as long.
+Pool liquidity on wstETH rose from \\$3.5m to a peak of \\$72.6m on 8 August 2025. USDe rose from \\$5.0m to \\$29.7m on 26 September 2025, in a market that lived a tenth as long.
 
 ![PT and YT prices in the accounting asset.](/images/posts/pendle-pt-yt/pt-yt-prices.svg)
 *PT and YT prices in the accounting asset.*
@@ -111,14 +111,14 @@ On USDe, which pays no yield, the whole YT price is a bet on airdrops: at launch
 
 PT + YT should always be worth one unit of the underlying, because anyone can mint the pair from the underlying or redeem it back. If the pair trades above par, you mint and sell both tokens; if below, you buy both and redeem. The only question is whether the gap is ever big enough to pay for the trade.
 
-**A worked example.** Take $10k on the wstETH market, with the pair trading above par. Minting PT + YT and selling both tokens loses $22.51 to price impact and swap fees, and gas costs about $13.77 (at an assumed 10 gwei, with ETH at $1,651).[^1] That is $36.28 in all, so the pair has to trade more than 36bp above par before the trade makes money. The reverse trade costs 32bp. Over the market's life, the pair was further from par than that in only 2 of the 205 hours in which both tokens traded.
+**A worked example.** Take \\$10k on the wstETH market, with the pair trading above par. Minting PT + YT and selling both tokens loses \\$22.51 to price impact and swap fees, and gas costs about \\$13.77 (at an assumed 10 gwei, with ETH at \\$1,651).[^1] That is \\$36.28 in all, so the pair has to trade more than 36bp above par before the trade makes money. The reverse trade costs 32bp. Over the market's life, the pair was further from par than that in only 2 of the 205 hours in which both tokens traded.
 
 [^1]: Costs come from Pendle's routing quotes on the nearest live maturity at 29 November 2026. No gas price was recorded with the snapshot, so gas is an assumption. Redemption cannot be quoted, so its gas is left out of the reverse trade.
 
 ![PT + YT deviation from par in the accounting asset. Dashed: round-trip cost at the smallest size and the middle assumed gas price (USDe: lower bounds).](/images/posts/pendle-pt-yt/parity-deviation.svg)
 *PT + YT deviation from par in the accounting asset. Dashed: round-trip cost at the smallest size and the middle assumed gas price (USDe: lower bounds).*
 
-So parity is not a free lunch waiting to be picked up. The deviations you see are the market's **arbitrage band**: the range in which the price can drift without anyone being paid to fix it, and almost every hour sits inside it. The band is wider on USDe (≥97bp one way, against 36bp on wstETH), costs rise steeply with trade size because the YT side is thin, and at $1m some legs cannot be filled at all. Two things can make the gap look larger than it is: measuring against dollars instead of the underlying (on USDe this just picks up the dollar peg), and comparing prices that were last traded at different times. Both are corrected here.
+So parity is not a free lunch waiting to be picked up. The deviations you see are the market's **arbitrage band**: the range in which the price can drift without anyone being paid to fix it, and almost every hour sits inside it. The band is wider on USDe (≥97bp one way, against 36bp on wstETH), costs rise steeply with trade size because the YT side is thin, and at \\$1m some legs cannot be filled at all. Two things can make the gap look larger than it is: measuring against dollars instead of the underlying (on USDe this just picks up the dollar peg), and comparing prices that were last traded at different times. Both are corrected here.
 
 ### Pricing model
 
