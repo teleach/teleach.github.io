@@ -14,6 +14,6 @@ Most recently I worked at a digital asset fund on portfolio analytics and resear
 
 I've worked with a range of methods across econometrics, statistics and data science. Some of that work is published in peer-reviewed journals (see [Publications](/publications/)).
 
-**Tools:** Python, SQL, R · machine learning and time-series modelling · LLM and RAG prototyping · Docker, Linux
+**Tools:** Python, SQL, R · machine learning and time-series modelling · LLM and RAG prototyping
 
 **Languages:** English (native) · Italian (C1) · German (B1)

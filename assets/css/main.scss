@@ -20,6 +20,9 @@
 
 $global-font-family: "et-book", Palatino, "Palatino Linotype", Georgia, serif;
 $header-font-family: $global-font-family;
+// Theme partials (sidebar/bio, nav, archive titles) use these directly
+$sans-serif: $global-font-family;
+$sans-serif-narrow: $global-font-family;
 @import "mixins";
 @import "vendor/susy/susy";
 
