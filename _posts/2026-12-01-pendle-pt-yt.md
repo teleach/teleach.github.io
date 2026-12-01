@@ -1,5 +1,5 @@
 ---
-title: "Pricing Pendle PT/YT Tokens: What a Fixed-Income Lens Gets Right (and Wrong)"
+title: "Pendle PT and YT Tokens"
 date: 2026-12-01
 permalink: /posts/2026/12/pendle-pt-yt
 tags:
@@ -124,21 +124,21 @@ So parity is not a free lunch waiting to be picked up. The deviations you see ar
 
 Pendle prices with discrete annual compounding over a 365-day year (Pendle documentation).[^2] The model builds up from no-arbitrage in four steps.
 
-[^2]: Pendle defines effective implied APY as ptExchangeRate^(365/days) − 1, where ptExchangeRate is the PT received per unit of the accounting asset. Recomputing it from PT and YT prices reproduces the API's implied APY to a median of 0.002bp on wstETH and 0.045bp on USDe, provided the API's timestamps are read as the start of each period.
+[^2]: Pendle defines effective implied APY as $$x^{365/d} - 1$$, where $$x$$ is the PT received per unit of the accounting asset and $$d$$ is the days to expiry. Recomputing it from PT and YT prices reproduces the API's implied APY to a median of 0.002bp on wstETH and 0.045bp on USDe, provided the API's timestamps are read as the start of each period.
 
 **1. PT is a discount factor, quoted directly.**
 
 <div class="math">\[ P(0,T) = \frac{1}{(1+r)^T} \]</div>
 
-In most fixed-income markets discount factors are bootstrapped from coupon bonds (Tuckman and Serrat 2022). Here the market quotes one directly: PT *is* P(0,T), and *r* is the implied APY.
+In most fixed-income markets discount factors are bootstrapped from coupon bonds (Tuckman and Serrat 2022). Here the market quotes one directly: PT *is* $$P(0,T)$$, and $$r$$ is the implied APY.
 
-**2. Implied APY is a par swap rate.** Holding PT receives a fixed amount at *T*; holding YT receives the floating accrual. Setting the present value of the fixed leg equal to that of the floating leg and solving for the fixed rate gives the par swap rate, which is why implied APY is better read as a swap rate than as a bond yield. With Pendle's fee *f* on YT yield,[^3] an expected underlying yield *y* and an airdrop worth *a* at expiry per unit of notional:
+**2. Implied APY is a par swap rate.** Holding PT receives a fixed amount at $$T$$; holding YT receives the floating accrual. Setting the present value of the fixed leg equal to that of the floating leg and solving for the fixed rate gives the par swap rate, which is why implied APY is better read as a swap rate than as a bond yield. With Pendle's fee $$f$$ on YT yield,[^3] an expected underlying yield $$y$$ and an airdrop worth $$a$$ at expiry per unit of notional:
 
-[^3]: 5% according to Pendle's fees page, which says the fee applies to points as well as yield. Pendle's points-trading page quotes 3%. Here *a* is the airdrop net of the fee.
+[^3]: 5% according to Pendle's fees page, which says the fee applies to points as well as yield. Pendle's points-trading page quotes 3%. Here $$a$$ is the airdrop net of the fee.
 
 <div class="math">\[ YT = \frac{\big((1+y)^T - 1\big)(1-f)}{(1+r)^T} + \frac{a}{(1+r)^T} \]</div>
 
-**3. IO/PO valuation is the template for the yield leg.** Mortgage IO strips are valued with a model of how prepayments respond to interest rates, which is why IO and PO prices are so sensitive to prepayment behaviour (Marcus and Kling 1987). The Pendle analogue is Monte Carlo over yield paths, with YT worth the risk-neutral expectation of the integrated yield, discounted. That is the right framework for stETH, where the yield genuinely is stochastic. The closed form above replaces the integral with a constant expected yield *y*.
+**3. IO/PO valuation is the template for the yield leg.** Mortgage IO strips are valued with a model of how prepayments respond to interest rates, which is why IO and PO prices are so sensitive to prepayment behaviour (Marcus and Kling 1987). The Pendle analogue is Monte Carlo over yield paths, with YT worth the risk-neutral expectation of the integrated yield, discounted. That is the right framework for stETH, where the yield genuinely is stochastic. The closed form above replaces the integral with a constant expected yield $$y$$.
 
 The honest limitation is the one that separates this from options. With options you can compare implied with realised volatility every day and estimate a risk premium from thousands of observations. Here the realised airdrop is a single, undated draw per market, observable only after expiry, and only for programmes that actually ship a token. Survivorship bias is severe: programmes that never pay out drop from view. Implied is observable and tradeable; realised is not estimable in advance.
 
