@@ -12,6 +12,14 @@
 
 @import "vendor/breakpoint/breakpoint"; // media query mixins
 @import "variables";
+
+// ET Book (from the tufte-css project) as the site text font
+@font-face { font-family: "et-book"; src: url("../fonts/et-book/et-book-roman-line-figures.woff") format("woff"); font-weight: normal; font-style: normal; font-display: swap; }
+@font-face { font-family: "et-book"; src: url("../fonts/et-book/et-book-display-italic-old-style-figures.woff") format("woff"); font-weight: normal; font-style: italic; font-display: swap; }
+@font-face { font-family: "et-book"; src: url("../fonts/et-book/et-book-bold-line-figures.woff") format("woff"); font-weight: bold; font-style: normal; font-display: swap; }
+
+$global-font-family: "et-book", Palatino, "Palatino Linotype", Georgia, serif;
+$header-font-family: $global-font-family;
 @import "mixins";
 @import "vendor/susy/susy";
 

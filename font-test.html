@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Font test</title>
+    <style>
+      /* Same @font-face rules as assets/css/main.scss, with paths relative to this file */
+      @font-face { font-family: "et-book"; src: url("assets/fonts/et-book/et-book-roman-line-figures.woff") format("woff"); font-weight: normal; font-style: normal; }
+      @font-face { font-family: "et-book"; src: url("assets/fonts/et-book/et-book-display-italic-old-style-figures.woff") format("woff"); font-weight: normal; font-style: italic; }
+      @font-face { font-family: "et-book"; src: url("assets/fonts/et-book/et-book-bold-line-figures.woff") format("woff"); font-weight: bold; font-style: normal; }
+      body { font-family: "et-book", Palatino, "Palatino Linotype", Georgia, serif; max-width: 40em; margin: 2em auto; padding: 0 16px; font-size: 18px; line-height: 1.5; }
+      .fallback { font-family: Georgia, serif; }
+    </style>
+  </head>
+  <body>
+    <h1>ET Book font test</h1>
+    <h3>A section heading</h3>
+    <p>Regular text in ET Book. <em>Italic text in ET Book.</em> <strong>Bold text in ET Book.</strong> Figures: 0123456789.</p>
+    <p class="fallback">Comparison line in Georgia (the fallback). If the line above looks identical to this one, the font files are not loading.</p>
+  </body>
+</html>
